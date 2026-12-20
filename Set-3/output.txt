@@ -1,0 +1,61 @@
+BEFORE FIX - defect reproduction
+F......FF..........                                                      [100%]
+=================================== FAILURES ===================================
+___________________________ test_coupon_and_loyalty ____________________________
+
+    def test_coupon_and_loyalty():
+>       assert calculate_total(1000, 10, 5) == Decimal('850.00')
+E       AssertionError: assert Decimal('722.50') == Decimal('850.00')
+E        +  where Decimal('722.50') = calculate_total(1000, 10, 5)
+E        +  and   Decimal('850.00') = Decimal('850.00')
+
+fix.py:43: AssertionError
+_______________________ test_discount_cap[20-20-700.00] ________________________
+
+coupon = 20, loyalty = 20, expected = '700.00'
+
+    @pytest.mark.parametrize('coupon,loyalty,expected', [
+        (0, 0, '1000.00'), (10, 0, '900.00'), (0, 5, '950.00'),
+        (29, 0, '710.00'), (30, 0, '700.00'), (31, 0, '700.00'),
+        (20, 20, '700.00'), (15, 15, '700.00'),
+    ])
+    def test_discount_cap(coupon, loyalty, expected):
+>       assert calculate_total(1000, coupon, loyalty) == Decimal(expected)
+E       AssertionError: assert Decimal('490.00') == Decimal('700.00')
+E        +  where Decimal('490.00') = calculate_total(1000, 20, 20)
+E        +  and   Decimal('700.00') = Decimal('700.00')
+
+fix.py:52: AssertionError
+_______________________ test_discount_cap[15-15-700.00] ________________________
+
+coupon = 15, loyalty = 15, expected = '700.00'
+
+    @pytest.mark.parametrize('coupon,loyalty,expected', [
+        (0, 0, '1000.00'), (10, 0, '900.00'), (0, 5, '950.00'),
+        (29, 0, '710.00'), (30, 0, '700.00'), (31, 0, '700.00'),
+        (20, 20, '700.00'), (15, 15, '700.00'),
+    ])
+    def test_discount_cap(coupon, loyalty, expected):
+>       assert calculate_total(1000, coupon, loyalty) == Decimal(expected)
+E       AssertionError: assert Decimal('490.00') == Decimal('700.00')
+E        +  where Decimal('490.00') = calculate_total(1000, 15, 15)
+E        +  and   Decimal('700.00') = Decimal('700.00')
+
+fix.py:52: AssertionError
+=========================== short test summary info ============================
+FAILED fix.py::test_coupon_and_loyalty - AssertionError: assert Decimal('722.50') == Decimal('850.00')
+ +  where Decimal('722.50') = calculate_total(1000, 10, 5)
+ +  and   Decimal('850.00') = Decimal('850.00')
+FAILED fix.py::test_discount_cap[20-20-700.00] - AssertionError: assert Decimal('490.00') == Decimal('700.00')
+ +  where Decimal('490.00') = calculate_total(1000, 20, 20)
+ +  and   Decimal('700.00') = Decimal('700.00')
+FAILED fix.py::test_discount_cap[15-15-700.00] - AssertionError: assert Decimal('490.00') == Decimal('700.00')
+ +  where Decimal('490.00') = calculate_total(1000, 15, 15)
+ +  and   Decimal('700.00') = Decimal('700.00')
+3 failed, 16 passed in 0.15s
+Exit code: 1
+
+AFTER FIX - full suite
+...................                                                      [100%]
+19 passed in 0.08s
+Exit code: 0
