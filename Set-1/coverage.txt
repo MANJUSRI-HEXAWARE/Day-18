@@ -1,0 +1,61 @@
+Execution against the reference loan.py module; original Day 11 module was not supplied.
+
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.0.2, pluggy-1.6.0 -- /opt/pyvenv/bin/python
+metadata: {'Python': '3.13.5', 'Platform': 'Linux-6.18.64-x86_64-with-glibc2.41', 'Packages': {'pytest': '9.0.2', 'pluggy': '1.6.0'}, 'Plugins': {'anyio': '4.13.0', 'ddtrace': '4.4.0', 'Faker': '40.1.2', 'asyncio': '1.3.0', 'cov': '7.0.0', 'json-report': '1.5.0', 'metadata': '3.1.1'}, 'PLATFORM': 'linux/amd64', 'CI': 'true'}
+rootdir: /mnt/data/loan_set
+plugins: anyio-4.13.0, ddtrace-4.4.0, Faker-40.1.2, asyncio-1.3.0, cov-7.0.0, json-report-1.5.0, metadata-3.1.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 38 items
+
+test_loan.py::test_approved PASSED                                       [  2%]
+test_loan.py::test_rejected PASSED                                       [  5%]
+test_loan.py::test_credit_bands[300-poor] PASSED                         [  7%]
+test_loan.py::test_credit_bands[649-poor] PASSED                         [ 10%]
+test_loan.py::test_credit_bands[650-fair] PASSED                         [ 13%]
+test_loan.py::test_credit_bands[749-fair] PASSED                         [ 15%]
+test_loan.py::test_credit_bands[750-good] PASSED                         [ 18%]
+test_loan.py::test_credit_bands[850-good] PASSED                         [ 21%]
+test_loan.py::test_rule_boundaries[age-20-age-False] PASSED              [ 23%]
+test_loan.py::test_rule_boundaries[age-21-age-True] PASSED               [ 26%]
+test_loan.py::test_rule_boundaries[age-60-age-True] PASSED               [ 28%]
+test_loan.py::test_rule_boundaries[age-61-age-False] PASSED              [ 31%]
+test_loan.py::test_rule_boundaries[income-24999-income-False] PASSED     [ 34%]
+test_loan.py::test_rule_boundaries[income-25000-income-True] PASSED      [ 36%]
+test_loan.py::test_rule_boundaries[income-0-income-False] PASSED         [ 39%]
+test_loan.py::test_rule_boundaries[credit_score-650-credit-True] PASSED  [ 42%]
+test_loan.py::test_rule_boundaries[credit_score-649-credit-False] PASSED [ 44%]
+test_loan.py::test_rule_boundaries[employment_months-11-employment-False] PASSED [ 47%]
+test_loan.py::test_rule_boundaries[employment_months-12-employment-True] PASSED [ 50%]
+test_loan.py::test_rule_boundaries[employment_months-0-employment-False] PASSED [ 52%]
+test_loan.py::test_rule_boundaries[debt_ratio-0.4-debt-True] PASSED      [ 55%]
+test_loan.py::test_rule_boundaries[debt_ratio-0.4001-debt-False] PASSED  [ 57%]
+test_loan.py::test_rule_boundaries[debt_ratio-0-debt-True] PASSED        [ 60%]
+test_loan.py::test_rule_boundaries[loan_amount-800000-amount-True] PASSED [ 63%]
+test_loan.py::test_rule_boundaries[loan_amount-800001-amount-False] PASSED [ 65%]
+test_loan.py::test_invalid_input[age--1] PASSED                          [ 68%]
+test_loan.py::test_invalid_input[age-21.5] PASSED                        [ 71%]
+test_loan.py::test_invalid_input[employment_months--1] PASSED            [ 73%]
+test_loan.py::test_invalid_input[credit_score-299] PASSED                [ 76%]
+test_loan.py::test_invalid_input[credit_score-851] PASSED                [ 78%]
+test_loan.py::test_invalid_input[credit_score-750] PASSED                [ 81%]
+test_loan.py::test_invalid_input[income--1] PASSED                       [ 84%]
+test_loan.py::test_invalid_input[income-None] PASSED                     [ 86%]
+test_loan.py::test_invalid_input[income-nan] PASSED                      [ 89%]
+test_loan.py::test_invalid_input[debt_ratio-1.01] PASSED                 [ 92%]
+test_loan.py::test_invalid_input[debt_ratio--0.1] PASSED                 [ 94%]
+test_loan.py::test_invalid_input[loan_amount-0] PASSED                   [ 97%]
+test_loan.py::test_optional_maximum_score SKIPPED (Optional policy c...) [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.5-final-0 ________________
+
+Name      Stmts   Miss  Cover   Missing
+---------------------------------------
+loan.py      32      0   100%
+---------------------------------------
+TOTAL        32      0   100%
+Required test coverage of 91% reached. Total coverage: 100.00%
+======================== 37 passed, 1 skipped in 0.20s =========================
+
+Coverage limitations: Coverage measures executed statements, not correctness of rules, completeness of assertions or all possible inputs.
